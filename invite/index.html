@@ -159,7 +159,9 @@
       if (!res.ok || !data.ok) throw new Error(data.error || 'failed');
       showJoined();
     } catch (x) {
-      err.textContent = x.message === 'email' ? 'Please enter a valid email address.' : 'Something went wrong. Please try again.';
+      err.textContent = x.message === 'email' ? 'Please enter a valid email address.'
+        : x.message === 'rate_limit' ? 'Too many attempts — please wait a moment and try again.'
+        : 'Something went wrong. Please try again.';
       btn.disabled = false; btn.textContent = 'Join The Invite List';
     }
   });
