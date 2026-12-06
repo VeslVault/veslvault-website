@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VAULT · Join The Invite List</title>
+<meta name="description" content="Vessel management for superyachts. Built by crew, for crew. Join the invite list for early access.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="VAULT · Join The Invite List">
+<meta property="og:description" content="Vessel management for superyachts. Built by crew, for crew.">
+<meta property="og:url" content="https://veslvault.com/invite">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* VAULT social style: Inter, black with a soft glow from the bottom, app wordmark. */
+  :root{--fg:#F5F5F7;--muted:#86868B;--card:#1C1C1E;--green:#30A46C;--blue:#0091FF;color-scheme:dark}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#000}
+  body{min-height:100dvh;color:var(--fg);font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;
+    background:#000 radial-gradient(120% 70% at 50% 100%,#111113 0%,#000 60%) fixed;overflow-x:hidden}
+  .page{position:relative;min-height:100dvh;max-width:1440px;margin:0 auto;padding:clamp(24px,7vw,64px) clamp(24px,7.4vw,80px) 0;display:flex;flex-direction:column}
+
+  .hd{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5}
+  .br{display:flex;align-items:center;gap:clamp(10px,1.5vw,16px);font-weight:700;letter-spacing:.21em;font-size:clamp(15px,2.2vw,22px);color:var(--fg);text-decoration:none}
+  .br svg{width:clamp(22px,3.1vw,34px);height:clamp(22px,3.1vw,34px)}
+  .tag{display:flex;align-items:center;gap:10px;font-size:clamp(12px,2vw,16px);font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+  .tag svg{width:clamp(16px,2.4vw,20px);height:clamp(16px,2.4vw,20px)}
+  .tag.done{color:var(--green)}
+
+  .main{flex:1;display:grid;grid-template-columns:1fr;align-items:start;position:relative}
+  .copy{position:relative;z-index:4;padding-top:clamp(36px,9vw,100px)}
+  h1{font-size:clamp(44px,10.4vw,96px);line-height:1.02;font-weight:700;letter-spacing:-.045em}
+  .lede{font-size:clamp(17px,3.3vw,22px);line-height:1.32;color:var(--muted);font-weight:500;letter-spacing:-.02em;margin-top:clamp(12px,2.4vw,22px);max-width:560px}
+  .lede b{color:var(--fg);font-weight:600}
+
+  form{margin-top:clamp(24px,5.2vw,40px);max-width:560px}
+  .row{display:flex;flex-direction:column;gap:10px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  input[type=email]{width:100%;height:clamp(54px,9.6vw,58px);border-radius:999px;border:0;outline:none;background:var(--card);color:var(--fg);
+    font:500 17px/1 "Inter",-apple-system,sans-serif;padding:0 24px}
+  input[type=email]::placeholder{color:var(--muted)}
+  input[type=email]:focus-visible{box-shadow:0 0 0 3px rgba(0,145,255,.55)}
+  button{height:clamp(54px,9.6vw,58px);border-radius:999px;border:0;background:#fff;color:#000;font:600 17px/1 "Inter",-apple-system,sans-serif;padding:0 30px;cursor:pointer;white-space:nowrap}
+  button:active{transform:scale(.98)}
+  button:disabled{opacity:.6;cursor:default}
+  .note{font-size:13px;color:var(--muted);margin-top:14px;font-weight:500;text-align:center}
+  .err{font-size:14px;color:#FF6369;margin-top:12px;font-weight:500;min-height:1em}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+  .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:560px;height:clamp(54px,9.6vw,58px);margin-top:clamp(28px,5.2vw,40px);border-radius:999px;background:#fff;color:#000;font:600 17px/1 "Inter",-apple-system,sans-serif;text-decoration:none}
+  .cta svg{width:20px;height:20px}
+  .phones{position:relative;z-index:2;width:124%;max-width:640px;margin:clamp(20px,4vw,40px) 0 0 -12%;aspect-ratio:1080/800;
+    -webkit-mask-image:linear-gradient(#000 50%,transparent 96%);mask-image:linear-gradient(#000 50%,transparent 96%)}
+  .phones img{position:absolute;display:block;height:auto}
+  .phones .p1{left:26.4%;top:3.75%;width:26.2%}
+  .phones .p2{left:45.8%;top:0;width:27.6%}
+
+  .ft{display:flex;justify-content:space-between;font-size:clamp(12px,2vw,14px);color:var(--muted);padding:20px 0 clamp(24px,6vw,32px);position:relative;z-index:5}
+  [hidden]{display:none!important}
+
+  @media (min-width:900px){
+    .main{grid-template-columns:minmax(0,600px) 1fr;gap:40px;align-items:center}
+    .copy{padding-top:0}
+    .row{flex-direction:row}
+    .row input{flex:1}
+    .note{text-align:left}
+    .cta{display:inline-flex;width:auto;padding:0 30px}
+    .phones{width:100%;max-width:none;margin:0;aspect-ratio:auto;height:min(78vh,720px);-webkit-mask-image:linear-gradient(#000 70%,transparent 100%);mask-image:linear-gradient(#000 70%,transparent 100%)}
+    .phones .p1{left:auto;right:36%;top:6%;width:auto;height:88%}
+    .phones .p2{left:auto;right:4%;top:0;width:auto;height:94%}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .swap{animation:in .45s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hd">
+    <a class="br" href="https://veslvault.com/" aria-label="VAULT home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="vt"><rect width="100" height="100" fill="#fff"/><rect x="8" y="8" width="84" height="9" fill="#000"/><rect x="46" y="8" width="8" height="88" fill="#000"/></mask></defs><path d="M8,8 L92,8 L50,96 Z" fill="currentColor" mask="url(#vt)"/></svg>VAULT
+    </a>
+    <div class="tag" id="tag">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#0091FF" stroke-width="2" stroke-dasharray="2.2 2.2"/></svg>
+      <span>Invite List</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="copy">
+      <!-- Before joining -->
+      <div id="join">
+        <h1>Be First<br>On Board</h1>
+        <p class="lede"><b>Early access is open.</b> Every department, every workflow and every crew record in one place. Built by crew, for crew.</p>
+        <form id="form" novalidate>
+          <div class="row">
+            <label class="sr" for="email">Email</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@yourvessel.com" required>
+            <!-- Honeypot: people never see or fill this; bots do. -->
+            <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button id="submit" type="submit">Join The Invite List</button>
+          </div>
+          <p class="err" id="err" role="alert"></p>
+          <p class="note">We only email you about VAULT. One click to leave the list.</p>
+        </form>
+      </div>
+
+      <!-- After joining -->
+      <div id="joined" hidden>
+        <h1>Welcome<br>Aboard</h1>
+        <p class="lede"><b>You're on the invite list.</b> We'll email you the moment VAULT opens for your vessel.</p>
+        <a class="cta" href="https://veslvault.com/">Explore VAULT<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </section>
+
+    <div class="phones" aria-hidden="true">
+      <img class="p1" src="assets/phone-side-menu.webp" alt="" width="1036" height="2782" decoding="async">
+      <img class="p2" src="assets/phone-dashboard.webp" alt="" width="1036" height="2782" decoding="async">
+    </div>
+  </main>
+
+  <footer class="ft"><span>Built by crew, for crew.</span><span>veslvault.com</span></footer>
+</div>
+
+<script>
+  // Set this to the deployed Cloudflare Worker (see cloudflare-worker/README in the hand-off).
+  const API_URL = 'https://vault-invite.vault-web.workers.dev';
+
+  const form = document.getElementById('form');
+  const email = document.getElementById('email');
+  const btn = document.getElementById('submit');
+  const err = document.getElementById('err');
+  const source = (new URLSearchParams(location.search).get('s') || 'site').slice(0, 40);
+
+  function showJoined() {
+    document.getElementById('join').hidden = true;
+    const j = document.getElementById('joined'); j.hidden = false; j.classList.add('swap');
+    const tag = document.getElementById('tag'); tag.classList.add('done');
+    tag.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#30A46C"/><path d="M5.9 10.4 8.7 13.1 14.2 7.1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Completed</span>';
+    document.title = 'VAULT · Welcome Aboard';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.textContent = '';
+    const value = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) { err.textContent = 'Please enter a valid email address.'; email.focus(); return; }
+    btn.disabled = true; btn.textContent = 'Joining…';
+    try {
+      const res = await fetch(API_URL + '/join', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: value, source, company: form.company.value })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || 'failed');
+      showJoined();
+    } catch (x) {
+      err.textContent = x.message === 'email' ? 'Please enter a valid email address.' : 'Something went wrong. Please try again.';
+      btn.disabled = false; btn.textContent = 'Join The Invite List';
+    }
+  });
+
+</script>
+</body>
+</html>
