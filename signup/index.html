@@ -158,6 +158,7 @@
   }
   input#email::placeholder{color:var(--muted)}
   input#email:disabled{opacity:.5}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
   .round-btn.send{
     position:absolute;right:3px;top:50%;
@@ -209,6 +210,7 @@
     </button>
     <div class="field-wrap" id="fieldWrap">
       <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" placeholder="Your email" disabled>
+      <input class="hp" id="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="round-btn send" id="sendBtn" type="button" aria-label="Send" disabled>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 11l6-6 6 6"/></svg>
       </button>
@@ -219,13 +221,14 @@
 
 <script>
 (function(){
-  // TODO (real list): wire this up to the same invite-list Worker as
-  // veslvault.com/invite (POST /join) once this page is approved to go live.
-  // For now the email is never sent anywhere — just logged and kept in memory.
-  const SAVED_EMAILS = [];
+  // Same Cloudflare Worker + D1 database as veslvault.com/invite, distinguished
+  // by source so Louis can tell the two entry points apart in /list.
+  const API_URL = 'https://vault-invite.vault-web.workers.dev';
+  const SOURCE = 'signup-chat';
 
   const thread = document.getElementById('thread');
   const field = document.getElementById('email');
+  const hp = document.getElementById('company');
   const fieldWrap = document.getElementById('fieldWrap');
   const sendBtn = document.getElementById('sendBtn');
   const composer = document.querySelector('footer.composer');
@@ -332,11 +335,32 @@
 
     field.disabled = true;
     sendBtn.disabled = true;
-    sendBtn.classList.remove('ready', 'show');
+    sendBtn.classList.remove('ready'); // dim the send button while the request is in flight
 
-    SAVED_EMAILS.push(value);
-    console.log('[VAULT signup] email captured (not sent anywhere yet):', value, SAVED_EMAILS);
+    let ok = false;
+    try {
+      const res = await fetch(API_URL + '/join', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: value, source: SOURCE, company: hp.value })
+      });
+      const data = await res.json().catch(() => ({}));
+      ok = res.ok && data.ok;
+    } catch (e) {
+      ok = false;
+    }
 
+    if (!ok) {
+      field.disabled = false;
+      updateSendState();
+      shakeField();
+      console.warn('[VAULT signup] join request failed for', value);
+      return;
+    }
+
+    console.log('[VAULT signup] email joined the Cloudflare waitlist:', value);
+
+    sendBtn.classList.remove('show');
     addBubble('mine', escapeHtml(value));
     field.value = '';
 
