@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>VAULT · Early Access</title>
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#000000; --fg:#F5F5F7; --muted:#86868B;
+    --them:#26262A; --mine:#0A84FF; --field-border:#3A3A3C;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--bg);height:100%}
+  body{
+    color:var(--fg);
+    font:17px/22px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex;flex-direction:column;
+    height:100vh;height:100dvh;height:100svh;
+    overflow:hidden;
+  }
+
+  /* ---- Top lockup ---- */
+  header.vv{
+    flex:0 0 auto;
+    display:flex;flex-direction:column;align-items:center;
+    gap:8px;
+    padding:calc(40px + env(safe-area-inset-top)) 20px 14px;
+    background:var(--bg);
+  }
+  header.vv .mark{width:38px;height:38px;color:var(--fg)}
+  header.vv .word{
+    display:flex;align-items:center;gap:10px;
+  }
+  header.vv .wordmark{
+    font-family:Inter,-apple-system,sans-serif;
+    font-weight:700;font-size:34px;letter-spacing:.21em;color:var(--fg);
+  }
+  header.vv .tag{font-size:14px;color:var(--muted);text-align:center}
+
+  /* ---- Thread ---- */
+  main.thread{
+    flex:1 1 auto;min-height:0;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    padding:4px 14px 18px;
+    display:flex;flex-direction:column;
+    gap:2px;
+  }
+  main.thread .run-gap{height:3px;flex:0 0 auto}
+
+  .row{display:flex;width:100%}
+  .row.them{justify-content:flex-start}
+  .row.mine{justify-content:flex-end}
+
+  .bubble{
+    position:relative;
+    max-width:262px;
+    padding:8px 13px;
+    border-radius:19px;
+    font-size:17px;line-height:22px;
+    opacity:1;transform:none;
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .bubble.animate{animation:pop .25s cubic-bezier(.2,.8,.2,1) both}
+  }
+  @keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+
+  .bubble.them{background:var(--them);color:var(--fg)}
+  .bubble.mine{background:var(--mine);color:#fff}
+
+  /* iMessage tail (flat #000 page bg cuts the corner) */
+  .bubble.tail.them:before{
+    content:"";position:absolute;z-index:0;bottom:0;left:-7px;
+    width:20px;height:20px;background:var(--them);
+    border-bottom-right-radius:16px;
+  }
+  .bubble.tail.them:after{
+    content:"";position:absolute;z-index:1;bottom:0;left:-10px;
+    width:10px;height:20px;background:var(--bg);
+    border-bottom-right-radius:10px;
+  }
+  .bubble.tail.mine:before{
+    content:"";position:absolute;z-index:0;bottom:0;right:-7px;
+    width:20px;height:20px;background:var(--mine);
+    border-bottom-left-radius:16px;
+  }
+  .bubble.tail.mine:after{
+    content:"";position:absolute;z-index:1;bottom:0;right:-10px;
+    width:10px;height:20px;background:var(--bg);
+    border-bottom-left-radius:10px;
+  }
+
+  .delivered{
+    font-size:12px;font-weight:600;color:var(--muted);
+    text-align:right;margin:4px 2px 2px;
+    opacity:0;transition:opacity .35s ease;
+  }
+  .delivered.show{opacity:1}
+
+  /* Typing indicator */
+  .bubble.typing{
+    background:var(--them);display:flex;align-items:center;gap:4px;
+    padding:11px 14px;width:52px;
+  }
+  .bubble.typing span{
+    width:7px;height:7px;border-radius:50%;background:var(--muted);
+    display:block;opacity:.4;
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .bubble.typing span{animation:tdot 1.1s ease-in-out infinite}
+    .bubble.typing span:nth-child(2){animation-delay:.15s}
+    .bubble.typing span:nth-child(3){animation-delay:.3s}
+  }
+  @keyframes tdot{0%,60%,100%{opacity:.4;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+  /* ---- Composer ---- */
+  footer.composer{
+    flex:0 0 auto;
+    background:var(--bg);
+    padding:6px 12px max(16px, calc(6px + env(safe-area-inset-bottom)));
+    transition:transform .15s ease;
+  }
+  .bar{display:flex;align-items:center;gap:8px}
+  .round-btn{
+    flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:0;
+    background:var(--field-border);color:var(--fg);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+  }
+  .round-btn svg{width:22px;height:22px}
+
+  /* Liquid glass: translucent layered material, specular rim, soft depth */
+  .round-btn.glass{
+    background:
+      linear-gradient(155deg, rgba(255,255,255,.30), rgba(255,255,255,.05) 45%, rgba(255,255,255,.12) 100%);
+    backdrop-filter:blur(18px) saturate(180%);
+    -webkit-backdrop-filter:blur(18px) saturate(180%);
+    border:1px solid rgba(255,255,255,.22);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,.45),
+      inset 0 -6px 10px rgba(255,255,255,.05),
+      inset 0 -1px 2px rgba(0,0,0,.25),
+      0 2px 8px rgba(0,0,0,.35);
+  }
+
+  .field-wrap{
+    flex:1 1 auto;position:relative;display:flex;align-items:center;
+    height:44px;border-radius:22px;
+    border:1px solid var(--field-border);background:transparent;
+  }
+  input#email{
+    width:100%;height:100%;border-radius:22px;
+    border:0;background:transparent;color:var(--fg);
+    font:17px -apple-system,sans-serif;padding:0 44px 0 16px;outline:none;
+  }
+  input#email::placeholder{color:var(--muted)}
+  input#email:disabled{opacity:.5}
+
+  .round-btn.send{
+    position:absolute;right:3px;top:50%;
+    width:38px;height:38px;
+    background:var(--field-border);
+    transform:translateY(-50%) scale(.001);
+    opacity:0;pointer-events:none;
+    transition:transform .22s cubic-bezier(.34,1.3,.4,1), opacity .18s ease, background .15s ease;
+  }
+  .round-btn.send svg{width:19px;height:19px}
+  .round-btn.send.show{transform:translateY(-50%) scale(1);opacity:1;pointer-events:auto}
+  .round-btn.send.ready{background:var(--mine)}
+  .round-btn.send:disabled{opacity:.6;cursor:default}
+  @media (prefers-reduced-motion:no-preference){
+    .field-wrap.shake{animation:shake .32s ease}
+  }
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-6px)}
+    40%{transform:translateX(5px)}
+    60%{transform:translateX(-3px)}
+    80%{transform:translateX(2px)}
+  }
+  .fineprint{
+    text-align:center;font-size:11px;line-height:14px;color:var(--muted);
+    margin-top:6px;padding:0 20px;
+  }
+</style>
+</head>
+<body>
+
+<header class="vv">
+  <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+    <defs><mask id="vt"><rect width="100" height="100" fill="#fff"/><rect x="8" y="8" width="84" height="9" fill="#000"/><rect x="46" y="8" width="8" height="88" fill="#000"/></mask></defs>
+    <path d="M8,8 L92,8 L50,96 Z" fill="currentColor" mask="url(#vt)"/>
+  </svg>
+  <div class="word">
+    <span class="wordmark">VAULT</span>
+  </div>
+  <p class="tag">Vessel Management for Superyachts</p>
+</header>
+
+<main class="thread" id="thread" aria-live="polite"></main>
+
+<footer class="composer">
+  <div class="bar">
+    <button class="round-btn glass" type="button" aria-label="Add" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <div class="field-wrap" id="fieldWrap">
+      <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" placeholder="Your email" disabled>
+      <button class="round-btn send" id="sendBtn" type="button" aria-label="Send" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 11l6-6 6 6"/></svg>
+      </button>
+    </div>
+  </div>
+  <p class="fineprint">Messages are read by Giles and Louis.<br>A few updates before launch. Unsubscribe anytime.</p>
+</footer>
+
+<script>
+(function(){
+  // TODO (real list): wire this up to the same invite-list Worker as
+  // veslvault.com/invite (POST /join) once this page is approved to go live.
+  // For now the email is never sent anywhere — just logged and kept in memory.
+  const SAVED_EMAILS = [];
+
+  const thread = document.getElementById('thread');
+  const field = document.getElementById('email');
+  const fieldWrap = document.getElementById('fieldWrap');
+  const sendBtn = document.getElementById('sendBtn');
+  const composer = document.querySelector('footer.composer');
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = (ms) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  let lastSender = null;
+  let lastBubble = null;
+
+  function scrollToEnd() {
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  function addGap() {
+    const g = document.createElement('div');
+    g.className = 'run-gap';
+    thread.appendChild(g);
+  }
+
+  function addBubble(sender, html, { animate = true } = {}) {
+    if (lastSender !== sender) addGap();
+
+    const row = document.createElement('div');
+    row.className = 'row ' + sender;
+
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble ' + sender;
+    if (animate && !reduced) bubble.classList.add('animate');
+    bubble.innerHTML = html;
+
+    // the previous bubble in this same run loses its tail; this one gets it
+    if (lastSender === sender && lastBubble) lastBubble.classList.remove('tail');
+    bubble.classList.add('tail');
+
+    row.appendChild(bubble);
+    thread.appendChild(row);
+    lastSender = sender;
+    lastBubble = bubble;
+    scrollToEnd();
+    return bubble;
+  }
+
+  async function showTyping(ms) {
+    addGap();
+    const row = document.createElement('div');
+    row.className = 'row them';
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble them typing';
+    bubble.innerHTML = '<span></span><span></span><span></span>';
+    row.appendChild(bubble);
+    thread.appendChild(row);
+    scrollToEnd();
+    await wait(ms);
+    row.remove();
+  }
+
+  async function sayFromThem(text) {
+    await showTyping(700);
+    addBubble('them', escapeHtml(text));
+    await wait(reduced ? 0 : 100);
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+
+  function fixComposerForKeyboard() {
+    if (!window.visualViewport) return;
+    const vv = window.visualViewport;
+    const offset = window.innerHeight - vv.height - vv.offsetTop;
+    composer.style.transform = offset > 0 ? `translateY(-${offset}px)` : 'none';
+    scrollToEnd();
+  }
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', fixComposerForKeyboard);
+    window.visualViewport.addEventListener('scroll', fixComposerForKeyboard);
+  }
+
+  function updateSendState() {
+    const hasText = field.value.trim().length > 0;
+    const ready = EMAIL_RE.test(field.value.trim()) && !field.disabled;
+    sendBtn.classList.toggle('show', hasText);
+    sendBtn.classList.toggle('ready', ready);
+    sendBtn.disabled = !ready;
+  }
+  field.addEventListener('input', updateSendState);
+  field.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); trySend(); }
+  });
+  sendBtn.addEventListener('click', trySend);
+
+  function shakeField() {
+    if (reduced) return;
+    fieldWrap.classList.remove('shake');
+    void fieldWrap.offsetWidth; // restart animation
+    fieldWrap.classList.add('shake');
+  }
+
+  async function trySend() {
+    const value = field.value.trim();
+    if (!EMAIL_RE.test(value)) { shakeField(); return; }
+
+    field.disabled = true;
+    sendBtn.disabled = true;
+    sendBtn.classList.remove('ready', 'show');
+
+    SAVED_EMAILS.push(value);
+    console.log('[VAULT signup] email captured (not sent anywhere yet):', value, SAVED_EMAILS);
+
+    addBubble('mine', escapeHtml(value));
+    field.value = '';
+
+    await wait(500);
+    const deliveredEl = document.createElement('p');
+    deliveredEl.className = 'delivered';
+    deliveredEl.textContent = 'Delivered';
+    lastBubble.closest('.row').insertAdjacentElement('afterend', deliveredEl);
+    requestAnimationFrame(() => deliveredEl.classList.add('show'));
+    scrollToEnd();
+
+    await wait(1100);
+    await showTyping(700);
+    addBubble('them', 'Thank you. You’re in ⚓️');
+
+    field.placeholder = 'Message';
+    // field stays disabled: this conversation is done.
+  }
+
+  async function runIntro() {
+    await wait(600);
+    await sayFromThem("hey, it's Giles and Louis");
+    await sayFromThem('VAULT 001 is nearly ready');
+    await sayFromThem('built on board, by crew, for crew');
+    await sayFromThem('want to get in before everyone else?');
+    await sayFromThem("sign up now and you'll get access before anyone else");
+    field.disabled = false;
+    field.focus();
+  }
+
+  runIntro();
+})();
+</script>
+</body>
+</html>
