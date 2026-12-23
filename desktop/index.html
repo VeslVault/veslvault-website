@@ -91,12 +91,12 @@ h3{font-size:clamp(20px,2vw,28px);line-height:1.22;letter-spacing:-.03em}
 .phone::after,.ipad::after{content:"";position:absolute;inset:0;background:var(--bz) center/100% 100% no-repeat;z-index:3;pointer-events:none}
 .phone .glass{position:absolute;left:4.37%;top:1.813%;width:91.306%;height:96.374%;background:#000;overflow:hidden;border-radius:14% / 6.5%}
 .phone img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .45s}
-.fin-black{--bz:url(/assets/bezels/bz_black.webp)}
-.fin-silver{--bz:url(/assets/bezels/bz_silver.webp)}
-.fin-glacier{--bz:url(/assets/bezels/bz_glacier.webp)}
-.fin-burgundy{--bz:url(/assets/bezels/bz_burgundy.webp)}
-.fin-padsilver{--bz:url(/assets/bezels/bz_padsilver.webp)}
-.fin-spacegray{--bz:url(/assets/bezels/bz_spacegray.webp)}
+.fin-black{--bz:url(/assets/v5/art_053ebbd2.webp)}
+.fin-silver{--bz:url(/assets/v5/art_07d97038.webp)}
+.fin-glacier{--bz:url(/assets/v5/art_c3aae621.webp)}
+.fin-burgundy{--bz:url(/assets/v5/art_66bf717a.webp)}
+.fin-padsilver{--bz:url(/assets/v5/art_848b66c9.webp)}
+.fin-spacegray{--bz:url(/assets/v5/art_4b505a1f.webp)}
 .phone .b,.ipad .b{display:none}
 .glass img.sw{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0}
 .glass img.sw.on{opacity:1}
@@ -352,8 +352,12 @@ h1{font-size:44px} h2{font-size:32px;line-height:1.12} h3{font-size:20px}
 .fcard{grid-template-columns:1fr 1fr;padding:22px}
 .fb{grid-column:1 / -1}
 }
-html,body{height:100%;margin:0;overflow:hidden;background:#000}
-.scroller{height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;background:var(--bg);color:var(--fg);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+html,body{height:100%;margin:0;overflow:hidden}
+.scroller{height:100vh;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;background:var(--bg);color:var(--fg);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+#crew2 .swt{height:30px;margin-top:12px}
+#crew2 .swt .sw{justify-content:flex-start}
+#crew2 .swt .lede{margin:0}
+#crew2 .p-main{margin-top:28px}
 </style>
 </head>
 <body>
@@ -370,14 +374,14 @@ html,body{height:100%;margin:0;overflow:hidden;background:#000}
       <div class="appicon up" style="--d:0ms"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="m2"><rect width="100" height="100" fill="#fff"/><rect x="8" y="8" width="84" height="9" fill="#000"/><rect x="46" y="8" width="8" height="88" fill="#000"/></mask></defs><path d="M8,8 L92,8 L50,96 Z" fill="currentColor" mask="url(#m2)"/></svg></div>
       <h1 class="up" style="--d:80ms">Every Department.<br>One <span class="v">VAULT</span></h1>
     </div>
-    <div class="fan" aria-label="VAULT on iPhone: Crew board, Dashboard, the side menu, Home, Inbox, Uniform board and Crew list">
-      <div class="phone fin-black f f5" style="--i:5;--dir:-3"><div class="glass"><img data-shot="ph_board_interior" src="/assets/screens/ph_board_interior.webp" alt="Crew board view" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
-      <div class="phone fin-glacier f f3" style="--i:3;--dir:-2"><div class="glass"><img data-shot="ph_hero_dash" src="/assets/screens/ph_hero_dash.webp" alt="Dashboard" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
-      <div class="phone fin-silver f f1" style="--i:1;--dir:-1"><div class="glass"><img data-shot="ph_drawer_deck" src="/assets/screens/ph_drawer_deck.webp" alt="Side menu open" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
-      <div class="phone fin-burgundy f f0" style="--i:0;--dir:0"><div class="glass"><img data-shot="ph_home_deck" src="/assets/screens/ph_home_deck.webp" alt="Home" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
-      <div class="phone fin-black f f2" style="--i:2;--dir:1"><div class="glass"><img data-shot="ph_inbox_interior" src="/assets/screens/ph_inbox_interior.webp" alt="Inbox" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
-      <div class="phone fin-glacier f f4" style="--i:4;--dir:2"><div class="glass"><img data-shot="ph_hero_uniform" src="/assets/screens/ph_hero_uniform.webp" alt="Uniform board" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
-      <div class="phone fin-silver f f6" style="--i:6;--dir:3"><div class="glass"><img data-shot="ph_list_galley" src="/assets/screens/ph_list_galley.webp" alt="Crew list view" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
+    <div class="fan" aria-label="VAULT on iPhone: Watersports Fleet, Calendar, Inbox, Home, Activity, My Crew Profile and Quick Add">
+      <div class="phone fin-black f f5" style="--i:5;--dir:-3"><div class="glass"><img data-shot="ph_board_interior" data-force="light" src="/assets/v5/ph_board_interior_light_3043f51f.webp" alt="Watersports Fleet" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
+      <div class="phone fin-glacier f f3" style="--i:3;--dir:-2"><div class="glass"><img data-shot="v5_white_calendar" data-force="light" src="/assets/v5/v5_white_calendar_light_b331e498.webp" alt="Calendar" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
+      <div class="phone fin-silver f f1" style="--i:1;--dir:-1"><div class="glass"><img data-shot="ph_inbox_interior" src="/assets/v5/ph_inbox_interior_dark_cabb2d4d.webp" alt="Inbox" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
+      <div class="phone fin-burgundy f f0" style="--i:0;--dir:0"><div class="glass"><img data-shot="ph_home_deck" src="/assets/v5/ph_home_deck_dark_004d1da6.webp" alt="Home" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
+      <div class="phone fin-black f f2" style="--i:2;--dir:1"><div class="glass"><img data-shot="ph_inbox_activity_crew" data-force="light" src="/assets/v5/ph_inbox_activity_crew_light_c843ec6d.webp" alt="Activity" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
+      <div class="phone fin-glacier f f4" style="--i:4;--dir:2"><div class="glass"><img data-shot="v5_white_crew" data-force="light" src="/assets/v5/v5_white_crew_light_8aaf3a0d.webp" alt="My Crew Profile" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
+      <div class="phone fin-silver f f6" style="--i:6;--dir:3"><div class="glass"><img data-shot="ph_plus_menu" data-force="light" src="/assets/v5/ph_plus_menu_light_fb23de2b.webp" alt="Quick Add" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
     </div>
   </section>
 
@@ -394,12 +398,12 @@ html,body{height:100%;margin:0;overflow:hidden;background:#000}
     <div class="narrow">
       <h2 class="fade">Built For The<br>Whole Crew.</h2>
       <div class="row">
-        <div class="fade dv" style="--d:100ms"><div class="phone fin-burgundy p-main" ><div class="glass"><img data-shot="ph_drawer_deck" src="/assets/screens/ph_drawer_deck.webp" alt="The side menu with every department" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div></div>
+        <div class="fade dv" style="--d:100ms"><div class="phone fin-burgundy p-main" ><div class="glass"><img data-shot="ph_home_deck" src="/assets/v5/ph_home_deck_dark_004d1da6.webp" alt="Home" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div></div>
         <div class="stats">
           <div class="fade" style="--d:200ms"><span>Departments</span><b>Spaces, Folders, Lists</b></div>
           <div class="fade" style="--d:300ms"><span>Every Task</span><b>One Inbox</b></div>
           <div class="fade" style="--d:400ms"><span>Available On</span><b>iPhone, iPad, Web</b></div>
-          <p class="note fade" style="--d:500ms">Deck, Interior, Galley and Engineering. Switch in one tap from the side menu.</p>
+          <p class="note fade" style="--d:500ms">Deck, Interior, Galley and Engineering. Switch department in one tap from your profile.</p>
         </div>
       </div>
     </div>
@@ -409,7 +413,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#000}
     <div class="wide">
       <h2 class="fade">Work From<br>Anywhere On Board.</h2>
       <div class="row">
-        <div class="fade dv" style="--d:100ms"><div class="combo cb-dl"><div class="ipad fin-spacegray cb-pad" ><div class="glass"><img data-shot="pad_mytasks_deck" src="/assets/screens/pad_mytasks_deck.webp" alt="My Tasks on iPad" decoding="async"></div><span class="b t1"></span><span class="b t2"></span></div><div class="phone fin-black cb-ph" ><div class="glass"><img data-shot="ph_mytasks_deck" src="/assets/screens/ph_mytasks_deck.webp" alt="My Tasks on iPhone" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div></div></div>
+        <div class="fade dv" style="--d:100ms"><div class="combo cb-dl"><div class="ipad fin-spacegray cb-pad" ><div class="glass"><img data-shot="pad_mytasks_deck" src="/assets/v5/pad_mytasks_deck_dark_9bfe846e.webp" alt="My Tasks on iPad" decoding="async"></div><span class="b t1"></span><span class="b t2"></span></div><div class="phone fin-black cb-ph" ><div class="glass"><img data-shot="ph_mytasks_deck" src="/assets/v5/ph_mytasks_deck_dark_e104d9f6.webp" alt="My Tasks on iPhone" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div></div></div>
         <div class="fcol">
           <h3 class="grey fade" style="--d:180ms">From the foredeck to the engine room, VAULT goes where the task is.</h3>
           <div class="fgrid">
@@ -427,7 +431,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#000}
       <h2 class="center sch">Every Department.<br>Every Task.</h2>
       <div class="cloud">
         <div class="tile" style="--x:-400;--y:-235;--k:0"><svg class="sg" width="22" height="22" viewBox="0 0 20 20" role="img" aria-label="Status: IN PROGRESS"><circle cx="10" cy="10" r="9" fill="none" stroke="#FFC53D" stroke-width="2"/><path d="M10 10 L10 4.80 A5.20 5.20 0 0 1 12.26 14.69 Z" fill="#FFC53D"/></svg><span class="tt"><b>Tender Service</b><span>Deck</span></span><span class="badge" style="background:#FFC53D">IN PROGRESS</span></div><div class="tile" style="--x:-470;--y:-5;--k:1"><svg class="sg" width="22" height="22" viewBox="0 0 20 20" role="img" aria-label="Status: TO DO"><circle cx="10" cy="10" r="9" fill="none" stroke="#8D8D8D" stroke-width="2" stroke-dasharray="2.2 2.2"/></svg><span class="tt"><b>Wine Cellar Count</b><span>Interior</span></span><span class="badge" style="background:#8D8D8D">TO DO</span></div><div class="tile" style="--x:-390;--y:225;--k:2"><svg class="sg" width="22" height="22" viewBox="0 0 20 20" role="img" aria-label="Status: PENDING PARTS"><circle cx="10" cy="10" r="9" fill="none" stroke="#F76808" stroke-width="2"/><path d="M10 10 L10 4.80 A5.20 5.20 0 1 1 5.93 6.76 Z" fill="#F76808"/></svg><span class="tt"><b>Generator 2, 500h</b><span>Engineering</span></span><span class="badge" style="background:#F76808">PENDING PARTS</span></div><div class="tile" style="--x:400;--y:-220;--k:3"><svg class="sg" width="22" height="22" viewBox="0 0 20 20" role="img" aria-label="Status: QC REVIEW"><circle cx="10" cy="10" r="9" fill="none" stroke="#FFC53D" stroke-width="2"/><path d="M10 10 L10 4.80 A5.20 5.20 0 1 1 4.93 11.16 Z" fill="#FFC53D"/></svg><span class="tt"><b>Guest Menu, Day 3</b><span>Galley</span></span><span class="badge" style="background:#FFC53D">QC REVIEW</span></div><div class="tile" style="--x:460;--y:15;--k:4"><svg class="sg" width="22" height="22" viewBox="0 0 20 20" role="img" aria-label="Status: COMPLETED"><circle cx="10" cy="10" r="10" fill="#30A46C"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.9 10.4 8.7 13.1 14.2 7.1"/></g></svg><span class="tt"><b>Crew Briefing</b><span>Crew</span></span><span class="badge" style="background:#30A46C">COMPLETED</span></div><div class="tile" style="--x:390;--y:240;--k:5"><svg class="sg" width="22" height="22" viewBox="0 0 20 20" role="img" aria-label="Status: ON ORDER"><circle cx="10" cy="10" r="9" fill="none" stroke="#0091FF" stroke-width="2"/><path d="M10 10 L10 4.80 A5.20 5.20 0 1 1 6.94 14.21 Z" fill="#0091FF"/></svg><span class="tt"><b>Watermaker Filters</b><span>Engineering</span></span><span class="badge" style="background:#0091FF">ON ORDER</span></div><div class="tile" style="--x:-215;--y:-150;--k:6"><svg class="sg" width="22" height="22" viewBox="0 0 20 20" role="img" aria-label="Status: SCHEDULED"><circle cx="10" cy="10" r="9" fill="none" stroke="#0091FF" stroke-width="2"/><path d="M10 10 L10 4.80 A5.20 5.20 0 0 1 15.07 11.16 Z" fill="#0091FF"/></svg><span class="tt"><b>Hull Wash</b><span>Deck</span></span><span class="badge" style="background:#0091FF">SCHEDULED</span></div><div class="tile" style="--x:230;--y:120;--k:7"><svg class="sg" width="22" height="22" viewBox="0 0 20 20" role="img" aria-label="Status: CANCELLED"><circle cx="10" cy="10" r="10" fill="#E5484D"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 6.6 13.4 13.4M13.4 6.6 6.6 13.4"/></g></svg><span class="tt"><b>Laundry Rota</b><span>Interior</span></span><span class="badge" style="background:#E5484D">CANCELLED</span></div>
-        <div class="phone  fin-silver p-mid" ><div class="glass"><img data-shot="ph_home_deck" src="/assets/screens/ph_home_deck.webp" alt="Deck Home" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
+        <div class="phone  fin-silver p-mid" ><div class="glass"><img data-shot="ph_home_deck" src="/assets/v5/ph_home_deck_dark_004d1da6.webp" alt="Deck Home" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
       </div>
       <p class="hl2 center"><b>Lists, boards and records</b> for every department. <b>Every space works the same way</b>, so you <b>learn it once</b>.</p>
     </div>
@@ -436,7 +440,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#000}
   <section class="scene" id="pair">
     <div class="narrow">
       <h2 class="center fade">Every Task.<br>Every Detail.</h2>
-      <div class="rise pairc" style="--d:100ms"><div class="combo cb-pair"><div class="ipad fin-padsilver cb-pad" ><div class="glass"><img data-shot="pad_columns_engineering" src="/assets/screens/pad_columns_engineering.webp" alt="Crew list on iPad" decoding="async"></div><span class="b t1"></span><span class="b t2"></span></div><div class="phone fin-glacier cb-ph" ><div class="glass"><img data-shot="ph_pair" src="/assets/screens/ph_pair.webp" alt="Crew board on iPhone" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div></div></div>
+      <div class="rise pairc" style="--d:100ms"><div class="combo cb-pair"><div class="ipad fin-padsilver cb-pad" ><div class="glass"><img data-shot="pad_board_interior" src="/assets/v5/pad_board_interior_dark_3f8a59e0.webp" alt="Interior board on iPad" decoding="async"></div><span class="b t1"></span><span class="b t2"></span></div><div class="phone fin-glacier cb-ph" ><div class="glass"><img data-shot="ph_pair" src="/assets/v5/ph_pair_dark_2c7baacf.webp" alt="Interior board on iPhone" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div></div></div>
       <div class="caps"><p class="fade" style="--d:300ms">Every task in a list, grouped the way your department works.</p><p class="fade" style="--d:400ms">Open one and it is all there. Fields, checklist, photos, history.</p></div>
     </div>
   </section>
@@ -444,8 +448,16 @@ html,body{height:100%;margin:0;overflow:hidden;background:#000}
   <section class="pin" id="ipad" style="--n:4">
     <div class="stage center">
       <div class="swt"><div class="sw on"><h2>From The Galley To The Engine Room.</h2><p class="lede">Same engine, every department. Learn it once.</p></div><div class="sw"><h2>Everything On One Screen.</h2><p class="lede">Departments, Inbox and the task you are on. Together.</p></div><div class="sw"><h2>Side By Side On iPad.</h2><p class="lede">Your list on the left. The task on the right.</p></div><div class="sw"><h2>Every Task On One Board.</h2><p class="lede">Critical, To Do, Scheduled, In Progress. Drag a task across when it moves.</p></div></div>
-      <div class="ipad fin-spacegray padw"><div class="glass"><img data-shot="pad_home_galley" src="/assets/screens/pad_home_galley.webp" alt="From The Galley To The Engine Room." class="sw on" decoding="async"><img data-shot="pad_side_inbox_interior" src="/assets/screens/pad_side_inbox_interior.webp" alt="Everything On One Screen." class="sw" decoding="async"><img data-shot="pad_split_deck" src="/assets/screens/pad_split_deck.webp" alt="Side By Side On iPad." class="sw" decoding="async"><img data-shot="pad_board_interior" src="/assets/screens/pad_board_interior.webp" alt="Every Task On One Board." class="sw" decoding="async"></div><span class="b t1"></span><span class="b t2"></span></div>
+      <div class="ipad fin-spacegray padw"><div class="glass"><img data-shot="pad_home_galley" src="/assets/v5/pad_home_galley_dark_56805a5f.webp" alt="From The Galley To The Engine Room." class="sw on" decoding="async"><img data-shot="pad_inbox_open" src="/assets/v5/pad_inbox_open_dark_fba9729f.webp" alt="Everything On One Screen." class="sw" decoding="async"><img data-shot="pad_split_deck" src="/assets/v5/pad_split_deck_dark_dcce8b96.webp" alt="Side By Side On iPad." class="sw" decoding="async"><img data-shot="pad_board_interior" src="/assets/v5/pad_board_interior_dark_3f8a59e0.webp" alt="Every Task On One Board." class="sw" decoding="async"></div><span class="b t1"></span><span class="b t2"></span></div>
       <div class="segs"><span class="seg on">Home</span><span class="seg">Inbox</span><span class="seg">Split View</span><span class="seg">Board</span></div>
+    </div>
+  </section>
+
+  <section class="pin" id="views" style="--n:4">
+    <div class="stage center">
+      <div class="swt"><div class="sw on"><h2>Every List, Organised.</h2><p class="lede">Group by status, priority or date. The same list, your way.</p></div><div class="sw"><h2>Drag It Across The Board.</h2><p class="lede">Critical to Done, in one glance. Drag a card when the task moves.</p></div><div class="sw"><h2>See It Before You Open It.</h2><p class="lede">Photos first, for watersports, wardrobe and the cellar.</p></div><div class="sw"><h2>Every Date, One Calendar.</h2><p class="lede">Services, certificates and events, together.</p></div></div>
+      <div class="ipad fin-spacegray padw"><div class="glass"><img data-shot="pad_list_deck_watersports" src="/assets/v5/pad_list_deck_watersports_dark_94ecea5b.webp" alt="Every List, Organised." class="sw on" decoding="async"><img data-shot="pad_board_deck_operations" src="/assets/v5/pad_board_deck_operations_dark_277ef3fc.webp" alt="Drag It Across The Board." class="sw" decoding="async"><img data-shot="pad_gallery_watersports" src="/assets/v5/pad_gallery_watersports_dark_1d032319.webp" alt="See It Before You Open It." class="sw" decoding="async"><img data-shot="pad_calendar_list" src="/assets/v5/pad_calendar_list_dark_b5500ee9.webp" alt="Every Date, One Calendar." class="sw" decoding="async"></div><span class="b t1"></span><span class="b t2"></span></div>
+      <div class="segs"><span class="seg on">List</span><span class="seg">Board</span><span class="seg">Gallery</span><span class="seg">Calendar</span></div>
     </div>
   </section>
 
@@ -457,10 +469,33 @@ html,body{height:100%;margin:0;overflow:hidden;background:#000}
           <div class="stl"><div class="st on"><span class="n">01</span><h3>Open <b>My Tasks</b> and see only what is yours. Today, overdue, upcoming.</h3></div><div class="st"><span class="n">02</span><h3>Check the <b>Inbox</b> for what changed, and who changed it.</h3></div><div class="st"><span class="n">03</span><h3>Open the task, <b>tick it off</b> and sign it off.</h3></div></div>
         </div>
         <div class="pcol">
-          <div class="phone fin-silver p-main"><div class="glass"><img data-shot="ph_mytasks_deck" src="/assets/screens/ph_mytasks_deck.webp" alt="My Tasks" class="sw on" decoding="async"><img data-shot="ph_inbox_interior" src="/assets/screens/ph_inbox_interior.webp" alt="Inbox" class="sw" decoding="async"><img data-shot="ph_getdone" src="/assets/screens/ph_getdone.webp" alt="Get It Done" class="sw" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
+          <div class="phone fin-silver p-main"><div class="glass"><img data-shot="ph_mytasks_deck" src="/assets/v5/ph_mytasks_deck_dark_e104d9f6.webp" alt="My Tasks" class="sw on" decoding="async"><img data-shot="ph_inbox_interior" src="/assets/v5/ph_inbox_interior_dark_cabb2d4d.webp" alt="Inbox" class="sw" decoding="async"><img data-shot="ph_getdone" src="/assets/v5/ph_getdone_dark_598fec8e.webp" alt="Get It Done" class="sw" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
           <div class="segs"><span class="seg on">My Tasks</span><span class="seg">Inbox</span><span class="seg">Get It Done</span></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="pin" id="inbox2" style="--n:3">
+    <div class="stage">
+      <div class="wide row steps">
+        <div class="scol">
+          <h2>Nothing Slips <br>Through The Inbox.</h2>
+          <div class="swt"><div class="sw on"><h3>See what <b>your crew</b> moved, finished or flagged.</h3></div><div class="sw"><h3>Or widen it to <b>every department</b> on the vessel.</h3></div><div class="sw"><h3>Catch up on <b>status changes</b> without opening each task.</h3></div></div>
+        </div>
+        <div class="pcol">
+          <div class="phone fin-silver p-main"><div class="glass"><img data-shot="ph_activity_crew" src="/assets/v5/ph_activity_crew_dark_a94fb06d.webp" alt="Crew Activity" class="sw on" decoding="async"><img data-shot="ph_activity_all" src="/assets/v5/ph_activity_all_dark_129575d4.webp" alt="All Activity" class="sw" decoding="async"><img data-shot="ph_updates" src="/assets/v5/ph_updates_dark_2d69a1d7.webp" alt="Updates" class="sw" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
+          <div class="segs"><span class="seg on">Crew Activity</span><span class="seg">All Activity</span><span class="seg">Updates</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pin" id="crew2" style="--n:1.2">
+    <div class="stage center">
+      <h2>Crew, Looked After.</h2>
+      <div class="swt"><div class="sw on"><p class="lede">Every crew member's profile, in one place.</p></div></div>
+      <div class="phone fin-silver p-main"><div class="glass"><img data-shot="ph_crew_profile" src="/assets/v5/ph_crew_profile_dark_f5f2ca8b.webp" alt="Profile" class="sw on" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div>
     </div>
   </section>
 
@@ -468,9 +503,9 @@ html,body{height:100%;margin:0;overflow:hidden;background:#000}
     <div class="wide row fan2">
       <p class="hl2 fade">Whether you are <b>on the foredeck</b> at first light or <b>in the engine room</b> at midnight, every task, every record and <b>every handover</b> lives in <b>one place</b>.</p>
       <div class="fstack">
-        <div class="k3 rise" style="--d:300ms"><div class="phone fin-burgundy p-fan" ><div class="glass"><img data-shot="ph_home_engineering" src="/assets/screens/ph_home_engineering.webp" alt="Crew Home" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div></div>
-        <div class="k2 rise" style="--d:180ms"><div class="phone fin-black p-fan" ><div class="glass"><img data-shot="ph_home_interior" src="/assets/screens/ph_home_interior.webp" alt="Dashboard" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div></div>
-        <div class="k1 rise" style="--d:60ms"><div class="phone fin-glacier p-fan" ><div class="glass"><img data-shot="ph_home_deck" src="/assets/screens/ph_home_deck.webp" alt="Deck Home" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div></div>
+        <div class="k3 rise" style="--d:300ms"><div class="phone fin-burgundy p-fan" ><div class="glass"><img data-shot="ph_home_crew" src="/assets/v5/ph_home_crew_dark_eb716cf7.webp" alt="Crew Home" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div></div>
+        <div class="k2 rise" style="--d:180ms"><div class="phone fin-black p-fan" ><div class="glass"><img data-shot="ph_calendar_list" src="/assets/v5/ph_calendar_list_dark_5ec6264d.webp" alt="Calendar List View" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div></div>
+        <div class="k1 rise" style="--d:60ms"><div class="phone fin-glacier p-fan" ><div class="glass"><img data-shot="ph_home_deck" src="/assets/v5/ph_home_deck_dark_004d1da6.webp" alt="Deck Home" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div></div>
       </div>
     </div>
   </section>
@@ -478,10 +513,10 @@ html,body{height:100%;margin:0;overflow:hidden;background:#000}
   <section class="pin" id="faq" style="--n:4">
     <div class="stage">
       <div class="narrow row qa">
-        <div class="pcol"><div class="phone fin-silver p-main"><div class="glass"><img data-shot="ph_drawer_deck" src="/assets/screens/ph_drawer_deck.webp" alt="Who Sees What?" class="sw on" decoding="async"><img data-shot="ph_home_galley" src="/assets/screens/ph_home_galley.webp" alt="Is It Built For Every Department?" class="sw" decoding="async"><img data-shot="ph_list_deck" src="/assets/screens/ph_list_deck.webp" alt="Does It Work On iPad And The Web?" class="sw" decoding="async"><img data-shot="ph_inbox_interior" src="/assets/screens/ph_inbox_interior.webp" alt="How Do We Get Started?" class="sw" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div></div>
+        <div class="pcol"><div class="phone fin-silver p-main"><div class="glass"><img data-shot="ph_drawer_deck" src="/assets/v5/ph_drawer_deck_dark_05bc748a.webp" alt="Who Sees What?" class="sw on" decoding="async"><img data-shot="ph_home_galley" src="/assets/v5/ph_home_galley_dark_0435aa58.webp" alt="Is It Built For Every Department?" class="sw" decoding="async"><img data-shot="ph_list_deck" src="/assets/v5/ph_list_deck_dark_52da6e7d.webp" alt="Does It Work On iPad And The Web?" class="sw" decoding="async"><img data-shot="ph_inbox_interior" src="/assets/v5/ph_inbox_interior_dark_cabb2d4d.webp" alt="How Do We Get Started?" class="sw" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div></div>
         <div class="qcol">
           <span class="eyebrow">Questions, Answered</span>
-          <div class="swq"><div class="sw on"><h3>Who Sees What?</h3><p>Crew see their own department. Captains and heads of department see the whole vessel, from one Dashboard.</p></div><div class="sw"><h3>Is It Built For Every Department?</h3><p>Deck, Interior, Galley and Engineering. Every space works the same way, so you learn it once.</p></div><div class="sw"><h3>Does It Work On iPad And The Web?</h3><p>The same lists, boards and records on every screen. Start a task on the iPad, sign it off on your phone.</p></div><div class="sw"><h3>How Do We Get Started?</h3><p>Talk to us about your vessel. We set up your departments and invite your crew.</p></div></div>
+          <div class="swq"><div class="sw on"><h3>Who Sees What?</h3><p>Crew see their own department. Captains and heads of department see the whole vessel.</p></div><div class="sw"><h3>Is It Built For Every Department?</h3><p>Deck, Interior, Galley and Engineering. Every space works the same way, so you learn it once.</p></div><div class="sw"><h3>Does It Work On iPad And The Web?</h3><p>The same lists, boards and records on every screen. Start a task on the iPad, sign it off on your phone.</p></div><div class="sw"><h3>How Do We Get Started?</h3><p>Talk to us about your vessel. We set up your departments and invite your crew.</p></div></div>
           <div class="segs dots"><span class="seg on"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span></div>
         </div>
       </div>
@@ -493,7 +528,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#000}
       <h2 class="center fade">Made For Life On Board.</h2>
       <div class="ring3">
         <div class="cc"><div class="card fade" style="--d:0ms"><span class="ci"><svg class="sg" width="24" height="24" viewBox="0 0 20 20" role="img" aria-label="Status: IN PROGRESS"><circle cx="10" cy="10" r="9" fill="none" stroke="#FFC53D" stroke-width="2"/><path d="M10 10 L10 4.80 A5.20 5.20 0 0 1 12.26 14.69 Z" fill="#FFC53D"/></svg></span><div><h4>Status At A Glance</h4><p>A ring that fills as the task moves, and ticks when it is done.</p></div></div><div class="card fade" style="--d:90ms"><span class="ci"><svg class="sg" width="24" height="24" viewBox="0 0 20 20" role="img" aria-label="Status: SCHEDULED"><circle cx="10" cy="10" r="9" fill="none" stroke="#0091FF" stroke-width="2"/><path d="M10 10 L10 4.80 A5.20 5.20 0 0 1 15.07 11.16 Z" fill="#0091FF"/></svg></span><div><h4>Fields That Fit</h4><p>Location, task type, priority and dates, from a dropdown.</p></div></div><div class="card fade" style="--d:180ms"><span class="ci"><svg class="sg" width="24" height="24" viewBox="0 0 20 20" role="img" aria-label="Status: QC REVIEW"><circle cx="10" cy="10" r="9" fill="none" stroke="#FFC53D" stroke-width="2"/><path d="M10 10 L10 4.80 A5.20 5.20 0 1 1 4.93 11.16 Z" fill="#FFC53D"/></svg></span><div><h4>List Or Board</h4><p>The same list two ways. Drag a card when the task moves.</p></div></div></div>
-        <div class="fade" style="--d:150ms"><div class="phone  fin-burgundy p-ring" ><div class="glass"><img data-shot="ph_home_deck" src="/assets/screens/ph_home_deck.webp" alt="Home" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div></div>
+        <div class="fade" style="--d:150ms"><div class="phone  fin-burgundy p-ring" ><div class="glass"><img data-shot="ph_home_deck" src="/assets/v5/ph_home_deck_dark_004d1da6.webp" alt="Home" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div></div>
         <div class="cc"><div class="card fade" style="--d:90ms"><span class="ci"><svg class="sg" width="24" height="24" viewBox="0 0 20 20" role="img" aria-label="Status: TO DO"><circle cx="10" cy="10" r="9" fill="none" stroke="#8D8D8D" stroke-width="2" stroke-dasharray="2.2 2.2"/></svg></span><div><h4>One Inbox</h4><p>Assigned, mentioned, overdue. Nothing slips through.</p></div></div><div class="card fade" style="--d:180ms"><span class="ci"><svg class="sg" width="24" height="24" viewBox="0 0 20 20" role="img" aria-label="Status: PENDING PARTS"><circle cx="10" cy="10" r="9" fill="none" stroke="#F76808" stroke-width="2"/><path d="M10 10 L10 4.80 A5.20 5.20 0 1 1 5.93 6.76 Z" fill="#F76808"/></svg></span><div><h4>Certificates On Time</h4><p>STCW, medicals and visas flagged before they expire.</p></div></div><div class="card fade" style="--d:270ms"><span class="ci"><svg class="sg" width="24" height="24" viewBox="0 0 20 20" role="img" aria-label="Status: COMPLETED"><circle cx="10" cy="10" r="10" fill="#30A46C"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.9 10.4 8.7 13.1 14.2 7.1"/></g></svg></span><div><h4>Day And Night Watch</h4><p>Light for the day, dark for the bridge at night.</p></div></div></div>
       </div>
     </div>
@@ -507,7 +542,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#000}
         <h2 class="fade" style="--d:80ms">Every Department.<br>One VAULT</h2>
         <p class="grey20 fade" style="--d:140ms">Vessel management for superyachts. Built by crew, for crew.</p>
       </div>
-      <div class="rise" style="--d:150ms"><div class="combo cb-close"><div class="ipad fin-spacegray cb-pad" ><div class="glass"><img data-shot="pad_home_deck" src="/assets/screens/pad_home_deck.webp" alt="Deck Home on iPad" decoding="async"></div><span class="b t1"></span><span class="b t2"></span></div><div class="phone fin-black cb-ph" ><div class="glass"><img data-shot="ph_home_interior" src="/assets/screens/ph_home_interior.webp" alt="Dashboard on iPhone" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div></div></div>
+      <div class="rise" style="--d:150ms"><div class="combo cb-close"><div class="ipad fin-spacegray cb-pad" ><div class="glass"><img data-shot="pad_home_deck" src="/assets/v5/pad_home_deck_dark_8145123d.webp" alt="Deck Home on iPad" decoding="async"></div><span class="b t1"></span><span class="b t2"></span></div><div class="phone fin-black cb-ph" ><div class="glass"><img data-shot="ph_home_interior" src="/assets/v5/ph_home_interior_dark_24113ca8.webp" alt="Calendar on iPhone" decoding="async"></div><span class="b l1"></span><span class="b l2"></span><span class="b l3"></span><span class="b r1"></span></div></div></div>
     </div>
   </section>
 </main>
@@ -523,14 +558,14 @@ html,body{height:100%;margin:0;overflow:hidden;background:#000}
 </footer>
 </div>
 <script>
-window.VAULT_IMG = {"ph_getdone_dark": "/assets/screens/ph_getdone.webp", "ph_getdone_light": "/assets/screens/ph_getdone.webp", "ph_list_deck_dark": "/assets/screens/ph_list_deck.webp", "ph_list_deck_light": "/assets/screens/ph_list_deck.webp", "ph_home_engineering_dark": "/assets/screens/ph_home_engineering.webp", "ph_home_engineering_light": "/assets/screens/ph_home_engineering.webp", "ph_mytasks_deck_dark": "/assets/screens/ph_mytasks_deck.webp", "ph_mytasks_deck_light": "/assets/screens/ph_mytasks_deck.webp", "ph_pair_dark": "/assets/screens/ph_pair.webp", "ph_pair_light": "/assets/screens/ph_pair.webp", "ph_list_galley_dark": "/assets/screens/ph_list_galley.webp", "ph_list_galley_light": "/assets/screens/ph_list_galley.webp", "ph_home_interior_dark": "/assets/screens/ph_home_interior.webp", "ph_home_interior_light": "/assets/screens/ph_home_interior.webp", "ph_hero_uniform_dark": "/assets/screens/ph_hero_uniform.webp", "ph_hero_uniform_light": "/assets/screens/ph_hero_uniform.webp", "pad_side_inbox_interior_dark": "/assets/screens/pad_side_inbox_interior.webp", "pad_side_inbox_interior_light": "/assets/screens/pad_side_inbox_interior.webp", "ph_drawer_deck_dark": "/assets/screens/ph_drawer_deck.webp", "ph_drawer_deck_light": "/assets/screens/ph_drawer_deck.webp", "pad_home_deck_dark": "/assets/screens/pad_home_deck.webp", "pad_home_deck_light": "/assets/screens/pad_home_deck.webp", "ph_home_galley_dark": "/assets/screens/ph_home_galley.webp", "ph_home_galley_light": "/assets/screens/ph_home_galley.webp", "pad_board_interior_dark": "/assets/screens/pad_board_interior.webp", "pad_board_interior_light": "/assets/screens/pad_board_interior.webp", "ph_home_deck_dark": "/assets/screens/ph_home_deck.webp", "ph_home_deck_light": "/assets/screens/ph_home_deck.webp", "ph_board_interior_dark": "/assets/screens/ph_board_interior.webp", "ph_board_interior_light": "/assets/screens/ph_board_interior.webp", "ph_hero_dash_dark": "/assets/screens/ph_hero_dash.webp", "ph_hero_dash_light": "/assets/screens/ph_hero_dash.webp", "ph_inbox_interior_dark": "/assets/screens/ph_inbox_interior.webp", "ph_inbox_interior_light": "/assets/screens/ph_inbox_interior.webp", "pad_split_deck_dark": "/assets/screens/pad_split_deck.webp", "pad_split_deck_light": "/assets/screens/pad_split_deck.webp", "pad_columns_engineering_dark": "/assets/screens/pad_columns_engineering.webp", "pad_columns_engineering_light": "/assets/screens/pad_columns_engineering.webp", "pad_mytasks_deck_dark": "/assets/screens/pad_mytasks_deck.webp", "pad_mytasks_deck_light": "/assets/screens/pad_mytasks_deck.webp", "pad_home_galley_dark": "/assets/screens/pad_home_galley.webp", "pad_home_galley_light": "/assets/screens/pad_home_galley.webp"};
-
+window.VAULT_IMG = {"pad_board_deck_operations_dark": "/assets/v5/pad_board_deck_operations_dark_277ef3fc.webp", "pad_board_interior_dark": "/assets/v5/pad_board_interior_dark_3f8a59e0.webp", "pad_calendar_list_dark": "/assets/v5/pad_calendar_list_dark_b5500ee9.webp", "pad_gallery_watersports_dark": "/assets/v5/pad_gallery_watersports_dark_1d032319.webp", "pad_home_deck_dark": "/assets/v5/pad_home_deck_dark_8145123d.webp", "pad_home_galley_dark": "/assets/v5/pad_home_galley_dark_56805a5f.webp", "pad_inbox_open_dark": "/assets/v5/pad_inbox_open_dark_fba9729f.webp", "pad_list_deck_watersports_dark": "/assets/v5/pad_list_deck_watersports_dark_94ecea5b.webp", "pad_mytasks_deck_dark": "/assets/v5/pad_mytasks_deck_dark_9bfe846e.webp", "pad_split_deck_dark": "/assets/v5/pad_split_deck_dark_dcce8b96.webp", "ph_activity_all_dark": "/assets/v5/ph_activity_all_dark_129575d4.webp", "ph_activity_crew_dark": "/assets/v5/ph_activity_crew_dark_a94fb06d.webp", "ph_board_interior_light": "/assets/v5/ph_board_interior_light_3043f51f.webp", "ph_calendar_list_dark": "/assets/v5/ph_calendar_list_dark_5ec6264d.webp", "ph_crew_profile_dark": "/assets/v5/ph_crew_profile_dark_f5f2ca8b.webp", "ph_drawer_deck_dark": "/assets/v5/ph_drawer_deck_dark_05bc748a.webp", "ph_getdone_dark": "/assets/v5/ph_getdone_dark_598fec8e.webp", "ph_home_crew_dark": "/assets/v5/ph_home_crew_dark_eb716cf7.webp", "ph_home_deck_dark": "/assets/v5/ph_home_deck_dark_004d1da6.webp", "ph_home_galley_dark": "/assets/v5/ph_home_galley_dark_0435aa58.webp", "ph_home_interior_dark": "/assets/v5/ph_home_interior_dark_24113ca8.webp", "ph_inbox_activity_crew_light": "/assets/v5/ph_inbox_activity_crew_light_c843ec6d.webp", "ph_inbox_interior_dark": "/assets/v5/ph_inbox_interior_dark_cabb2d4d.webp", "ph_list_deck_dark": "/assets/v5/ph_list_deck_dark_52da6e7d.webp", "ph_mytasks_deck_dark": "/assets/v5/ph_mytasks_deck_dark_e104d9f6.webp", "ph_pair_dark": "/assets/v5/ph_pair_dark_2c7baacf.webp", "ph_plus_menu_light": "/assets/v5/ph_plus_menu_light_fb23de2b.webp", "ph_updates_dark": "/assets/v5/ph_updates_dark_2d69a1d7.webp", "v5_white_calendar_light": "/assets/v5/v5_white_calendar_light_b331e498.webp", "v5_white_crew_light": "/assets/v5/v5_white_crew_light_8aaf3a0d.webp"};
+    
 (function(){
   var root=document.documentElement; root.classList.add('js');
   // the website always loads in dark mode (Nov 2026)
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
   function mode(){return root.getAttribute('data-theme')||'light'}
-  function setShots(){var m=mode();document.querySelectorAll('img[data-shot]').forEach(function(i){var s=(window.VAULT_IMG&&window.VAULT_IMG[i.getAttribute('data-shot')+'_'+m])||('img/'+i.getAttribute('data-shot')+'_'+m+'.jpg');if(i.getAttribute('src')!==s)i.setAttribute('src',s)});}
+  function setShots(){var m=mode();document.querySelectorAll('img[data-shot]').forEach(function(i){var fm=i.getAttribute('data-force')||m;var s=(window.VAULT_IMG&&window.VAULT_IMG[i.getAttribute('data-shot')+'_'+fm])||('img/'+i.getAttribute('data-shot')+'_'+fm+'.jpg');if(i.getAttribute('src')!==s)i.setAttribute('src',s)});}
   function apply(){root.setAttribute('data-theme','dark');setShots();}
   apply();
 
@@ -564,7 +599,7 @@ window.VAULT_IMG = {"ph_getdone_dark": "/assets/screens/ph_getdone.webp", "ph_ge
         var f=out?clamp((p-0.4)/0.35,0,1):0;f=f*f*(3-2*f);
         st.style.setProperty('--ls',sc.toFixed(4));st.style.setProperty('--lo',(1-f).toFixed(3));st.style.setProperty('--ly',(-60*f).toFixed(1)+'px');
         st.style.setProperty('--co',clamp((p-(out?0.45:0.4))/0.35,0,1).toFixed(3));}}
-      if(sec.id==='ipad'||sec.id==='steps'||sec.id==='faq'){
+      if(sec.id==='ipad'||sec.id==='steps'||sec.id==='faq'||sec.id==='views'||sec.id==='inbox2'||sec.id==='crew2'){
         var count=sec.querySelectorAll('.segs .seg').length||1; var i=Math.min(count-1,Math.floor(p*count));
         if(sec._i!==i){sec._i=i;swap(sec,i);}
       }
@@ -574,7 +609,6 @@ window.VAULT_IMG = {"ph_getdone_dark": "/assets/screens/ph_getdone.webp", "ph_ge
   (SC||window).addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);frame();
   document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(ev){var t=document.querySelector(a.getAttribute('href'));if(t){ev.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth'})}})});
 })();
-
 </script>
 </body>
 </html>
