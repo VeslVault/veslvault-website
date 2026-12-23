@@ -367,6 +367,14 @@ html,body{height:100%;margin:0;overflow:hidden}
 #inbox2 .swt .sw{justify-content:flex-start}
 #inbox2 .swt h3{margin:0}
 #inbox2 .p-main{--h:min(calc(var(--S) - 264px),560px)}
+/* Smooth scrolling: a phone alone on black needs no shadow, and moving pieces get their own layer */
+#crew .phone,#scatter .phone,#onecal .phone,#steps .phone,#inbox2 .phone,#crew2 .phone,#faq .phone,#life .phone,#ipad .ipad,#views .ipad{filter:none}
+#scatter .tile{will-change:transform}
+#steps .glass img,#inbox2 .glass img,#faq .glass img,#ipad .ipad img,#views .ipad img{will-change:opacity}
+/* Questions, Answered: the words take only the room they need, the phone matches the Inbox one */
+#faq .swq{height:112px}
+#faq .dots{margin-top:14px}
+#faq .p-main{--h:min(calc(var(--S) - 264px),560px)}
 /* Every Task: the pills spread with the phone's height, and stay clear of the words above and below */
 #scatter .cloud{--ch:clamp(170px,calc(var(--S) - 330px),420px);margin:40px 0}
 #scatter .p-mid{--h:var(--ch)}
@@ -593,13 +601,19 @@ window.VAULT_IMG = {"pad_board_deck_operations_dark": "/assets/v5/pad_board_deck
   var words=[].slice.call(document.querySelectorAll('#statement .w'));
   var cloud=document.querySelector('.cloud');
   function swap(sec,i){sec.querySelectorAll('.swt,.glass,.segs,.stl,.swq').forEach(function(g){[].slice.call(g.children).forEach(function(c,j){if(c.classList.contains('sw')||c.classList.contains('seg')||c.classList.contains('st'))c.classList.toggle('on',j===i)})})}
-  function frame(){
+  // Unpack each section's pictures before it arrives, so a swap never waits for one
+  var pre=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){pre.unobserve(e.target);e.target.querySelectorAll('img').forEach(function(i){if(i.decode)i.decode().catch(function(){})})}})},{root:SC||null,rootMargin:'150% 0px'});
+  document.querySelectorAll('section').forEach(function(s){pre.observe(s)});
+  // Measure everything first, then change only the sections on screen or about to be
+  function frame(all){
     var H=vh(), S=H-NAV, top0=SC?SC.getBoundingClientRect().top:0;
     if(hero&&!reduce){var r=hero.getBoundingClientRect();hero.style.setProperty('--q',clamp((top0+NAV-r.top)/S,0,1).toFixed(3));}
-    pins.forEach(function(sec){
-      var r=sec.getBoundingClientRect(), span=r.height-S; var p=clamp((top0+NAV-r.top)/span,0,1);
+    var rects=pins.map(function(sec){return sec.getBoundingClientRect()});
+    pins.forEach(function(sec,k){
+      var r=rects[k], span=r.height-S; if(all!==true&&(r.bottom<top0-H||r.top>top0+2*H))return; var p=clamp((top0+NAV-r.top)/span,0,1);
       if(reduce&&(sec.id==='statement'||sec.id==='scatter'))p=1;
-      sec.style.setProperty('--p',p.toFixed(3));
+      var ps=p.toFixed(3); if(all!==true&&sec._p===ps)return; sec._p=ps;
+      if(sec.id==='statement'||sec.id==='scatter')sec.style.setProperty('--p',ps);
       if(sec.id==='statement'){var n=Math.round(clamp(p*1.6,0,1)*words.length);words.forEach(function(w,i){w.classList.toggle('on',i<n)});}
       if(sec.id==='scatter'&&cloud){var e=clamp(p*1.6,0,1);e=1-Math.pow(1-e,3);cloud.style.setProperty('--e',e.toFixed(3));}
       if(sec.id==='life'){var lp=sec.querySelector('.lphone');if(lp){var st=sec.querySelector('.stage'),h2=st.querySelector('h2'),cs=st.querySelector('.lcards');
@@ -617,7 +631,7 @@ window.VAULT_IMG = {"pad_board_deck_operations_dark": "/assets/v5/pad_board_deck
     });
   }
   var ticking=false;function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;frame()})}}
-  (SC||window).addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);frame();
+  (SC||window).addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',function(){requestAnimationFrame(function(){frame(true)})});frame(true);
   document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(ev){var t=document.querySelector(a.getAttribute('href'));if(t){ev.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth'})}})});
 })();
 </script>
