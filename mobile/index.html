@@ -362,6 +362,8 @@ html,body{height:100%;margin:0;overflow:hidden}
 #crew2 .p-main{margin-top:14px}
 /* Views: the Calendar step shows an iPhone in place of the iPad */
 #onecal .phone{--h:min(calc(var(--S) - 290px),480px);margin-top:24px}
+/* Safari's address bar: size to the part of the page you can see, never the full window */
+@supports (height:100dvh){:root{--S:calc(100dvh - var(--nav))}.scroller{height:100dvh}}
 </style>
 </head>
 <body>
