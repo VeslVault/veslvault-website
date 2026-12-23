@@ -362,6 +362,11 @@ html,body{height:100%;margin:0;overflow:hidden}
 #crew2 .p-main{margin-top:14px}
 /* Views: the Calendar step shows an iPhone in place of the iPad */
 #onecal .phone{--h:min(calc(var(--S) - 290px),480px);margin-top:24px}
+/* Every Task: the pills spread with the phone's height, and stay clear of the words above and below */
+#scatter .cloud{--ch:clamp(170px,calc(var(--S) - 330px),420px);margin:40px 0}
+#scatter .p-mid{--h:var(--ch)}
+#scatter .tile{transform:translate(-50%,-50%) translate(calc(var(--x) * 1px * var(--t) * var(--sx,1)),calc((var(--ch) / 2 - 4px) * var(--y) / 240 * var(--t))) scale(calc(.5 + .5 * var(--t)))}
+@media (max-height:600px){#scatter .tile:nth-child(7),#scatter .tile:nth-child(8){display:none}}
 /* Safari's address bar: size to the part of the page you can see, never the full window */
 @supports (height:100dvh){:root{--S:calc(100dvh - var(--nav))}.scroller{height:100dvh}}
 </style>
