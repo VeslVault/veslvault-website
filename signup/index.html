@@ -93,6 +93,23 @@
     border-bottom-left-radius:10px;
   }
 
+  /* Link card, the last message */
+  a.bubble.link{
+    display:flex;align-items:center;gap:11px;
+    width:262px;padding:7px 13px 7px 7px;
+    text-decoration:none;
+  }
+  .link .icon{
+    position:relative;z-index:1; /* above the tail */
+    flex:none;width:46px;height:46px;border-radius:12px;
+    background:#000;border:.5px solid var(--field-border);
+    display:grid;place-items:center;
+  }
+  .link .icon svg{width:26px;height:26px}
+  .link .text{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .link b{font-size:15px;line-height:20px;font-weight:600}
+  .link small{font-size:13px;line-height:17px;color:var(--muted)}
+
   .delivered{
     font-size:12px;font-weight:600;color:var(--muted);
     text-align:right;margin:4px 2px 2px;
@@ -220,6 +237,9 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+  const LINK_CARD = '<span class="icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path transform="translate(50 56.5) scale(.1434) translate(-512 -522.4)" fill="currentColor" d="M480.94 246.71L218.24 246.71L480.94 798.00ZM621.87 246.71L543.06 246.71L543.06 412.09ZM684.92 246.71L648.14 246.71L543.06 467.22L543.06 544.40ZM742.72 246.71L711.19 246.71L543.06 599.53L543.06 665.69ZM805.76 246.71L768.99 246.71L543.06 720.82L543.06 798.00Z"/></svg></span>'
+    + '<span class="text"><b>Visit VAULT</b><small>veslvault.com</small></span>';
+
   let lastSender = null;
   let lastBubble = null;
 
@@ -233,14 +253,15 @@
     thread.appendChild(g);
   }
 
-  function addBubble(sender, html, { animate = true } = {}) {
+  function addBubble(sender, html, { animate = true, href = '' } = {}) {
     if (lastSender !== sender) addGap();
 
     const row = document.createElement('div');
     row.className = 'row ' + sender;
 
-    const bubble = document.createElement('div');
+    const bubble = document.createElement(href ? 'a' : 'div');
     bubble.className = 'bubble ' + sender;
+    if (href) { bubble.href = href; bubble.classList.add('link'); }
     if (animate && !reduced) bubble.classList.add('animate');
     bubble.innerHTML = html;
 
@@ -361,6 +382,14 @@
 
     field.placeholder = 'Message';
     // field stays disabled: this conversation is done.
+
+    await wait(1000);
+    const card = addBubble('them', LINK_CARD, { href: 'https://veslvault.com' });
+
+    // Then the Confirmed page. A real 3 seconds, with reduced motion too, so the
+    // card can be read. A tap on the card wins.
+    const toConfirmed = setTimeout(() => location.replace('/confirmed/'), 3000);
+    card.addEventListener('click', () => clearTimeout(toConfirmed));
   }
 
   async function runIntro() {
