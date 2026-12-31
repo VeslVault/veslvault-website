@@ -384,12 +384,7 @@
     // field stays disabled: this conversation is done.
 
     await wait(1000);
-    const card = addBubble('them', LINK_CARD, { href: 'https://veslvault.com' });
-
-    // Then the Confirmed page. A real 3 seconds, with reduced motion too, so the
-    // card can be read. A tap on the card wins.
-    const toConfirmed = setTimeout(() => location.replace('/confirmed/'), 3000);
-    card.addEventListener('click', () => clearTimeout(toConfirmed));
+    addBubble('them', LINK_CARD, { href: 'https://veslvault.com' });
   }
 
   async function runIntro() {
